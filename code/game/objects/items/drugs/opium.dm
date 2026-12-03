@@ -147,10 +147,11 @@
 	taste_description = "flowers"
 	chemical_flags = REAGENT_CAN_BE_SYNTHESIZED
 	inverse_chem = /datum/reagent/drug/opium/blacktar/liquid
+	metabolized_traits = list(TRAIT_ANALGESIA) // heroin removes all your pain
 
 /datum/reagent/drug/opium/heroin/on_mob_life(mob/living/carbon/affected_mob, seconds_per_tick, metabolization_ratio)
 	. = ..()
-	var/high_message = pick("You feel like nothing can stop you.", "You feel like God.")
+	var/high_message = pick("Your pain melts away as the warmth engulfs your body.", "You feel like God.", "You'll never feel this good again.")
 	if(SPT_PROB(2.5, seconds_per_tick))
 		to_chat(affected_mob, span_notice("[high_message]"))
 	var/need_mob_update = affected_mob.adjustBruteLoss(-0.4 * seconds_per_tick * metabolization_ratio, , updating_health = FALSE) //more powerful as a painkiller, possibly actually useful to medical now
@@ -167,6 +168,7 @@
 	ph = 8
 	taste_description = "flowers"
 	chemical_flags = REAGENT_CAN_BE_SYNTHESIZED
+	metabolized_traits = list(TRAIT_ANALGESIA)
 
 /datum/reagent/drug/opium/blacktar/on_mob_life(mob/living/carbon/affected_mob, seconds_per_tick, metabolization_ratio)
 	. = ..()
@@ -203,6 +205,18 @@
 		/datum/reagent/medicine/painkiller/morphine = 10,
 		/datum/reagent/consumable/sugar = 1
 	)
+
+/// makes the opium food ITEM
+/datum/chemical_reaction/opium
+	required_reagents = list(/datum/reagent/drug/opium = 5)
+	required_temp = 200 // cool it down
+	// reaction_flags = REACTION_INSTANT
+	reaction_tags = REACTION_TAG_EASY | REACTION_TAG_CHEMICAL
+
+/datum/chemical_reaction/opium/on_reaction(datum/reagents/holder, datum/equilibrium/reaction, created_volume)
+	var/location = get_turf(holder.my_atom)
+	for(var/i in 1 to created_volume)
+		new /obj/item/food/drug/opium(location)
 
 /obj/item/food/drug/opium/examine()
 	. = ..()
@@ -270,7 +284,7 @@
 	product = /obj/item/food/grown/poppy/opium
 	endurance = 10
 	maturation = 8
-	yield = 60
+	// yield = 60
 	potency = 10 // usually 20
 	growthstages = 3
 	genes = list(/datum/plant_gene/trait/preserved)
@@ -284,7 +298,7 @@
 	SETUP_MAP_ICONS("map_flower", "/obj/item/food/grown/poppy")
 	greyscale_config = /datum/greyscale_config/flower_simple
 	greyscale_config_worn = /datum/greyscale_config/flower_simple_worn
-	greyscale_colors = "#c74e4e"
+	greyscale_colors = "#c74e4e" // slightly greyer, although IRL breadseeds are brighter
 
 	slot_flags = ITEM_SLOT_HEAD
 	alternate_worn_layer = ABOVE_BODY_FRONT_HEAD_LAYER
