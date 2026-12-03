@@ -1110,6 +1110,8 @@
 	DISABLE_BITFIELD(our_plant.reagents.flags, NO_REACT)
 	our_plant.reagents.handle_reactions()
 
+
+// BANEMENT DELETE THIS
 /**
  * on_plant_in_tray is called when a seed with this trait is placed in a hydroponics tray
  *

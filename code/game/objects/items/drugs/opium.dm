@@ -100,7 +100,7 @@
 	color = "#444444"
 
 /datum/reagent/drug/opium
-	name = "opium"
+	name = "Opium"
 	description = "A extract from opium poppies. Puts the user in a slightly euphoric state."
 	color = "#ffe669"
 	overdose_threshold = 30
@@ -258,3 +258,36 @@
 	volume = 5
 	has_variable_transfer_amount = FALSE
 	list_reagents = list(/datum/reagent/drug/opium/blacktar = 5)
+
+// Opium Poppy
+// Basically a clone of the regular poppy but contains much more opium.
+/obj/item/seeds/poppy/opium
+	name = "pack of breadseed poppy seeds"
+	desc = "These seeds grow into poppies containing opium."
+	icon_state = "seed-poppy"
+	species = "poppy"
+	plantname = "Breadseed Poppy Plants"
+	product = /obj/item/food/grown/poppy/opium
+	endurance = 10
+	maturation = 8
+	yield = 60
+	potency = 10 // usually 20
+	growthstages = 3
+	genes = list(/datum/plant_gene/trait/preserved)
+	reagents_add = list(/datum/reagent/drug/opium = 0.3, /datum/reagent/consumable/nutriment = 0.05)
+
+/obj/item/food/grown/poppy/opium
+	seed = /obj/item/seeds/poppy
+	name = "breadseed poppy"
+	desc = "Long-used as a symbol of rest, peace, and death. And heroin." // maybe change
+	icon = 'icons/map_icons/items/_item.dmi'
+	SETUP_MAP_ICONS("map_flower", "/obj/item/food/grown/poppy")
+	greyscale_config = /datum/greyscale_config/flower_simple
+	greyscale_config_worn = /datum/greyscale_config/flower_simple_worn
+	greyscale_colors = "#c74e4e"
+
+	slot_flags = ITEM_SLOT_HEAD
+	alternate_worn_layer = ABOVE_BODY_FRONT_HEAD_LAYER
+	bite_consumption_mod = 2
+	foodtypes = VEGETABLES | GROSS
+	distill_reagent = /datum/reagent/consumable/ethanol/ritual_wine // crazy wine

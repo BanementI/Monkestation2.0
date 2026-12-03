@@ -421,3 +421,8 @@
 	required_endurance = list(20, INFINITY)
 	required_lifespan = list(60, INFINITY)
 	required_yield = list(80, 120)
+
+/datum/hydroponics/plant_mutation/opium
+	mutates_from = list(/obj/item/seeds/poppy)
+	created_product = /obj/item/food/grown/poppy/opium
+	created_seed = /obj/item/seeds/poppy/opium
